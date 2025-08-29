@@ -1,0 +1,23 @@
+experiment_name: "scaling_depth"
+backend:
+  type: "aer_simulator"
+  options:
+    shots: 4096
+    seed_simulator: 1234
+transpile:
+  optimization_level: 3
+  layout_method: "sabre"
+  routing_method: "sabre"
+  seed_transpiler: 1234
+workload:
+  family: "random"            # ghz | qft | random | hardware_efficient
+  n_qubits: [4, 6, 8, 10, 12]
+  depth: [10, 20, 40, 80]
+  repeats: 5
+metrics: [
+  "time_total_s", "time_transpile_s", "time_execute_s",
+  "two_qubit_count", "depth_after", "fidelity_vs_ideal"
+]
+output:
+  dir: "results"
+  fmt: "csv"                  # csv | jsonl

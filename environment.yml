@@ -1,0 +1,15 @@
+name: qbenchmark
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - qiskit
+  - qiskit-aer
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pyyaml
+  - tqdm
+  - pytest
+  - jupyterlab

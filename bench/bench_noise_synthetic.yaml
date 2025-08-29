@@ -1,0 +1,19 @@
+experiment_name: "noise_synthetic"
+backend:
+  type: "aer_simulator"
+  options:
+    shots: 4096
+    seed_simulator: 1234
+transpile:
+  optimization_level: 3
+  layout_method: "sabre"
+  routing_method: "sabre"
+  seed_transpiler: 1234
+workload:
+  family: "ghz"
+  n_qubits: [4, 6, 8]
+  repeats: 3
+metrics: ["time_total_s", "two_qubit_count", "depth_after"]
+output:
+  dir: "results"
+  fmt: "csv"
